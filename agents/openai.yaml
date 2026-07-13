@@ -1,0 +1,4 @@
+interface:
+  display_name: "Microwave Photonic Link Simulation"
+  short_description: "Compare, build, and validate MWP links"
+  default_prompt: "Use $simulate-microwave-photonic-link to compare architectures, design, validate, and post-process a microwave photonic link simulation."
