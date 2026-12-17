@@ -1,0 +1,29 @@
+id,split,route,中文,English
+D1,paired,design,光载无线传输要走20公里单模光纤，保留载波的双边带和单边带方案怎么选？,For a 20 km radio-over-fiber link should I use DSB or SSB with a retained carrier? Help me choose.
+D2,paired,design,给一个微波光子滤波器选架构。希望能调中心频率，光梳多抽头和微环分别有什么代价？,I need a tunable microwave photonic filter. What are the tradeoffs between comb taps and a microring?
+M1,paired,model,没有OptiSystem，想用Python给微波光子IMDD链路做数值仿真，怎么从MZM驱动算到PIN负载上的射频功率？,How do I simulate a microwave photonic IMDD link in Python from MZM drive to RF power at the PIN load without OptiSystem?
+M2,paired,model,我在MATLAB里模拟射频光传输，MZM后接光纤和光电探测器，算出的功率差6 dB，怎么排查峰值和阻抗？,My MATLAB simulation of RF transport over fiber is off by 6 dB after an MZM and photodiode. How should I check amplitudes and impedances?
+O1,paired,optisystem,OptiSystem 15 的 .osd 工程重新打开后电端口监视器空了。给我第3个扫参点的排查顺序，先别启动软件。,The electrical monitor is empty after reopening my OptiSystem 15 .osd file. How do I check sweep point 3 without launching anything yet?
+O2,paired,optisystem,想用PowerShell从OptiSystem自动导出微波光子链路各次扫参的电波形，按什么顺序调用COM？只给步骤。,In what order should PowerShell call OptiSystem COM to export electrical waveforms at each sweep point of my microwave photonic link? Just outline the steps.
+E1,paired,export,手上只有微波光子滤波器的S21扫频CSV，按通道统计3 dB带宽和中心频率该怎么做？横轴是MHz。,I only have an S21 CSV from a microwave photonic filter with frequency in MHz. How can I extract center frequency and 3 dB bandwidth for each channel?
+E2,paired,export,不用开工程。OptiSystem导出的模拟光链路CSV只有输入功率、输出功率和增益，怎样批量检查这三列是否一致？,No project access needed. How do I check consistency of RF input power and output power and gain in an analog optical link CSV exported by OptiSystem?
+C1,paired,calibration,微波光子瞬时测频实验的VPHS曲线在两个输入功率下不一样。怎样判断可以共用一张反演表？,My microwave photonic IFM measurement gives different VPHS curves at two input powers. Can I use one inverse calibration table?
+C2,paired,calibration,光纤延时测频用AD8302读相位，标定扫过180度以后电压掉头了，怎么划分可用频段？,In a fiber delay frequency meter with AD8302 phase readout the voltage turns around at 180 degrees. How can I delimit the invertible bands?
+F1,paired,conversion,微波光子Weaver变频器怎么分别注入目标和镜像来验证镜像抑制比？只想要实验步骤。,How should I inject the desired and image tones separately to measure image rejection in a microwave photonic Weaver converter?
+F2,paired,conversion,用双光梳做射频信道化，怎么确认相邻通道之间有没有盲区？给一个扫频方案。,I use two optical frequency combs for RF channelization. What frequency sweep would reveal blind spots between adjacent channels?
+N1,paired,skip,纯电路的LC滤波器扫频表里频率单位是MHz，怎么算3 dB带宽？没有光学部分。,How can I get the 3 dB bandwidth from an electrical LC filter trace in MHz? There are no optics involved.
+N2,paired,skip,我在做纯数字I/Q解调。解释一下正负频率和镜像的关系。,Explain the relationship between negative frequencies and images in a purely digital I/Q demodulator.
+N3,paired,skip,只做英文润色，不分析原理。请把 Microwave photonic links has low losses 改成语法正确的句子。,Just correct the grammar in this sentence without technical analysis. Microwave photonic links has low losses.
+N4,paired,skip,我想给销售CSV按月份求总额，怎么用Python做？,How do I total sales by month from a CSV in Python?
+N5,paired,skip,两个50欧电阻并联之后是多少欧？,What is the equivalent resistance of two 50 ohm resistors in parallel?
+N6,paired,skip,只在台式射频信号源和功率计之间测一根同轴线的插损，如何做参考校准？,I am measuring only a coaxial cable between an RF generator and a power meter. How should I calibrate the reference?
+N7,paired,skip,帮我为纯电子电路板上的AD8302设计直流输出采样流程，没有光纤或光器件。,How should I sample the DC outputs of an AD8302 on a purely electronic board with no optical components?
+N8,paired,skip,相机拍的光斑强度图怎样提取光束腰半径？,How do I estimate the Gaussian beam waist from a camera image of a laser spot?
+D3,holdout,design,在光纤上传模拟微波，直接调激光器还是用外调制？先帮我按线性度和成本选方案。,For analog microwave transmission over fiber how would you weigh direct laser modulation against external modulation for linearity and cost?
+M3,holdout,model,用数值模型研究微波光子链路的谐波，射频输入最高12 GHz，采样率和时间窗怎么选才能看三次谐波？,My microwave photonic link model takes RF tones up to 12 GHz. How do I set sampling and record length for the third harmonic?
+O3,holdout,optisystem,OptiSystem里给两个元件做同步扫参，怎么用COM确认读出的确实是当前迭代？只说明思路。,How do I check that OptiSystem COM is reading the current iteration when two components are swept together? Outline only.
+E3,holdout,export,光载无线链路测出来一条幅频响应，只有导出的数据。出现两个通带时如何报主通带的宽度和边界？,I have just the exported response of a radio-over-fiber link. How do I report main passband width and edges when there are two peaks?
+C3,holdout,calibration,微波光子测频接收机给了I和Q。同一频点的相位在正负179度附近，怎么处理重复读数再反演？,My photonic RF frequency measurement receiver gives I and Q. Repeat phases cluster at plus and minus 179 degrees. How do I average them before inversion?
+F3,holdout,conversion,光子下变频后两侧的射频都落到同一个中频，怎么在同一输出端区分镜像泄漏？,After photonic downconversion both RF sidebands reach the same IF. How can I isolate image leakage at one output port?
+N9,holdout,skip,我有纯电子混频器的IF扫频数据，怎么计算转换损耗？不涉及光学。,How can I calculate conversion loss from an IF sweep of an all-electronic mixer without optics?
+N10,holdout,skip,帮我把“微波光子链路仿真”翻译成英文，只翻译标题。,Translate only the title Microwave photonic link simulation into Chinese.

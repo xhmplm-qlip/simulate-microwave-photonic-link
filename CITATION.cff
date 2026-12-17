@@ -1,0 +1,17 @@
+cff-version: "1.2.0"
+message: "Please cite the version of Microwave Photonics for Codex used in your research."
+type: software
+title: "Microwave Photonics for Codex"
+authors:
+  - name: "xhmplm-qlip"
+version: "0.2.0-beta.2"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/xhmplm-qlip/simulate-microwave-photonic-link"
+url: "https://github.com/xhmplm-qlip/simulate-microwave-photonic-link"
+keywords:
+  - microwave photonics
+  - radio over fiber
+  - IMDD
+  - OptiSystem
+  - Codex

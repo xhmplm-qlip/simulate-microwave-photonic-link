@@ -1,0 +1,43 @@
+name: "Skill selection · 触发与分流"
+description: "Report a missed, unwanted or misrouted invocation. 反馈漏触发、误触发或分流错误。"
+title: "[Routing] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or 中文. Issues are public. Use synthetic or anonymized examples.
+        支持中英文。反馈公开可见，请使用合成或脱敏样例，隐去账号、密钥和未公开实验数据。
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: "What happened? / 发生了什么？"
+      options:
+        - "Skill was skipped / 应触发却未触发"
+        - "Unrelated task activated the skill / 无关任务误触发"
+        - "Wrong workflow / 任务分流错误"
+        - "Unsure / 暂不确定"
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: "Original prompt / 原始提问"
+      description: "Keep the original language. Replace private values or paths. 保留原始语言并替换敏感参数和路径。"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Expected vs. observed / 预期和实际行为"
+      description: "Which guide or action did you expect? Which tool or resource was used? 希望走哪条流程？实际调用了什么？"
+  - type: textarea
+    id: retry
+    attributes:
+      label: "Result after naming the skill / 点名重试结果"
+      description: "If convenient, repeat in a new chat with $simulate-microwave-photonic-link or $analyze-microwave-photonics. 如方便，可新开会话点名重试，记录差异。"
+  - type: input
+    id: client
+    attributes:
+      label: "Client, model and skill version / 客户端、模型与技能版本"
+      description: "Include the installation location type and which entries appeared. 请附安装范围和可见入口。"
+      placeholder: "Codex CLI, model, ZIP date, project install, both entries visible / CLI、模型、包日期、项目安装、双入口可见"

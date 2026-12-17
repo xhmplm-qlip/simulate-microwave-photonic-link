@@ -1,0 +1,39 @@
+name: "Setup or runtime · 安装与运行"
+description: "Get help with installation, Python, fonts or OptiSystem. 反馈安装、脚本、字体或 COM 问题。"
+title: "[Setup] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or 中文. Issues are public. Use synthetic or anonymized examples.
+        支持中英文。反馈公开可见，请使用合成或脱敏样例，隐去账号、密钥和未公开实验数据。
+  - type: dropdown
+    id: stage
+    attributes:
+      label: "Where did it stop? / 卡在哪一步？"
+      options:
+        - "Installation or skill discovery / 安装或找不到入口"
+        - "Python or CSV tools / Python 或 CSV 工具"
+        - "Figure export or fonts / 出图或字体"
+        - "OptiSystem or COM / 仿真器或 COM"
+        - "Other / 其他"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps and symptom / 操作和现象"
+      description: "Include the last successful step and the first failure. 可写最后成功的步骤和首次失败的现象。"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: "Environment / 运行环境"
+      description: "OS, install method, revision or ZIP date and relevant versions. 系统、安装方式、版本或包日期及相关软件版本。"
+      placeholder: "Windows 11, ZIP, Python 3.12, OptiSystem 15.0.0.980"
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: "Command or error excerpt / 命令或报错片段"
+      description: "For COM, include the layout, monitor, port and iteration if relevant. COM 问题可注明布局、监视器、端口和扫参点。"

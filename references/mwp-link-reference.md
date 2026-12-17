@@ -1,4 +1,6 @@
-# Microwave Photonic Link Reference
+# Microwave photonic link design
+
+Start from the RF range, signal bandwidth, available optical power, allowed components, receiver and requested metric. Use a minimal chain that satisfies those constraints. Compare alternatives on the same reference planes, bandwidth and operating points.
 
 ## Classification Axes
 
@@ -9,7 +11,7 @@ Classify a microwave photonic link by four axes before choosing equations or scr
 3. Detection/readout: direct PD, balanced PD, filter-assisted PM-to-IM, interferometric detection, coherent/heterodyne receiver, RF power/phase detector, AD8302-like detector, or DSP receiver.
 4. Target function: RF transport, remoting, filtering, phase shifting, delay/true-time-delay, frequency conversion, beamforming, sensing, IFM, phase noise measurement, amplitude/phase/AOA estimation, or joint measurement.
 
-Do not treat dispersion IFM as the default. It is one branch in the broader MWP design space.
+Choose dispersive IFM only for measurement tasks where the calibrated mapping supports the required range.
 
 ## Major Structure Families
 
@@ -28,55 +30,13 @@ Do not treat dispersion IFM as the default. It is one branch in the broader MWP 
 
 ## Architecture Selection Rules
 
-- Use direct-modulation IMDD only when simplicity matters more than maximum linearity or bandwidth.
+- For direct modulation, compare the laser bandwidth, chirp and linearity against the link requirements.
 - Use external-modulation IMDD for a stable generic analog link baseline.
 - Use SSB+C when DSB fading or sideband ambiguity would corrupt the target metric.
 - Use PM with filter/interferometer detection when optical intensity stability and linearity matter, and the filter/interferometer can be controlled.
-- Use coherent/heterodyne detection only when the task needs vector field recovery, high sensitivity, long reach, or DSP-enabled compensation.
+- Consider coherent/heterodyne detection when the task needs vector field recovery, high sensitivity, long reach, or DSP-enabled compensation.
 - Use optical filters, delay lines, dispersion, or comb taps only when they implement the target function; otherwise leave them out.
 - For measurement links, define whether the inverse map is single-valued before claiming unknown-signal measurement.
-
-## Useful Equations and Unit Checks
-
-RF power to sine source peak voltage for a 50 ohm source:
-
-```text
-Vpeak = sqrt(2 * R * 10^((PdBm - 30)/10))
-```
-
-Total dispersion:
-
-```text
-D_total_ps_nm = D_coeff_ps_nm_km * L_km
-D_coeff_ps_nm_km = D_total_ps_nm / L_km
-```
-
-SSB+C dispersive phase mapping:
-
-```text
-phi(f) = phi0 + Delta_tau * Omega
-       + (beta2 * L / 2) * Omega^2
-       + (beta3 * L / 6) * Omega^3 + ...
-Omega = 2*pi*f_RF
-```
-
-Frequency-offset wavelength shift near `lambda_nm`:
-
-```text
-delta_lambda_nm_per_GHz = (lambda_nm^2 / c_nm_per_ps) * 1e-3
-c_nm_per_ps = 299792.458
-delay_ps_per_GHz = abs(D_total_ps_nm) * delta_lambda_nm_per_GHz
-phase_deg_per_GHz = 360 * IF_GHz * delay_ps_per_GHz / 1000
-```
-
-Default AD8302-like scaling, only when no better component model is provided:
-
-```text
-VPHS ~= clip(1.8 - 0.01 * abs(phase_deg), 0, 1.8)
-VMAG ~= clip(0.9 + 0.03 * gain_dB, 0, 1.8)
-```
-
-For AD8302, a phase span above 180 deg folds unless a coarse, Vernier, segmented, or channelized method resolves the ambiguity.
 
 ## Suggested Simulator Blocks
 
@@ -85,25 +45,6 @@ Generic analog link:
 ```text
 RF source -> EO modulator -> optical transport/processor -> PD or coherent receiver
   -> RF load / spectrum analyzer / detector / DSP
-```
-
-SSB+C IFM branch:
-
-```text
-RF source -> RF splitter
-  -> RF drive amp -> 90 deg hybrid -> dual-drive MZM / IQ modulator
-CW laser -> modulator -> dispersive element -> PIN PD -> RF BPF
-RF splitter reference -> delay/phase trim -> 0/90 deg LO
-PD RF -> detector: I/Q mixers or AD8302 model
-PD RF -> RF RMS/power readout for amplitude calibration
-```
-
-AOA or gain-ratio branch:
-
-```text
-antenna/sum-difference or optical SUM/DIFF encoder
-  -> gain or ratio detector, often VMAG-like
-phase/frequency branch -> phase detector, often VPHS-like
 ```
 
 Photonic filter/delay branch:
@@ -120,46 +61,6 @@ RF -> optical modulation -> fiber/processor -> optical hybrid + LO + balanced PD
   -> DSP / phase recovery / vector RF reconstruction
 ```
 
-## Data Contracts
-
-Generic analog link columns:
-
-```text
-frequency_GHz,input_power_dBm,output_power_dBm,gain_dB,noise_floor_dBm,spur_dBc
-```
-
-Transfer-function or filter columns:
-
-```text
-frequency_GHz,magnitude_dB,phase_deg,group_delay_ps
-```
-
-Minimum calibration/evaluation columns for AD8302 processing:
-
-```text
-frequency_GHz,input_power_dBm,VPHS_V,VMAG_V
-```
-
-Accepted legacy/ideal detector columns:
-
-```text
-frequency_GHz,input_power_dBm,I_V,Q_V,pd_rf_rms_V
-```
-
-Useful sweep columns:
-
-```text
-sweep_id,scheme,modulation,detection,rf_frequency_GHz,input_power_dBm,
-bias_setting,delay_ps,dispersion_ps_nm,filter_setting,seed
-```
-
-Useful provenance fields:
-
-```text
-simulator,simulator_version,component_version,amplitude_convention,
-optical_power_dBm,wavelength_nm,noise_enabled,notes
-```
-
 ## Validation Checklist
 
 - Confirm the optical spectrum matches the intended modulation family: direct/IM, DSB, SSB, PM sidebands, comb lines, or coherent carrier/LO.
@@ -172,12 +73,4 @@ optical_power_dBm,wavelength_nm,noise_enabled,notes
 - Separate calibration and measurement data. Do not estimate accuracy from the same grid used to fit the inverse mapping.
 - State when a result is synthetic, ideal-detector-derived, or exported from simulator monitors.
 
-## Common Failure Modes
-
-- Empty OptiSystem monitors after opening an `.osd`: calculate the selected sweep iteration first; monitor data may not be embedded in generated project files.
-- Suspended or floating modulator input: add a valid termination or zero-level source; an entire branch may be skipped.
-- Wrong source amplitude convention: verify whether the sine source expects peak, RMS, or peak-to-peak.
-- Bias drift or wrong quadrature point: link gain and distortion can look wrong even when the schematic is connected.
-- DSB fading interpreted as frequency mapping: check whether two optical sidebands are cancelling at the PD.
-- Non-monotonic AD8302 `VPHS`: reduce IF, dispersion, or frequency span, or add a coarse channel.
-- Good ideal I/Q but bad hardware-like readout: check detector phase fold, amplitude ratio, saturation, IF tone extraction, and component bandwidth.
+For parameter checks see [modeling](modeling.md), for measurement blocks and equations see [calibration](readout-calibration.md), and for mixing or channel mapping see [conversion](frequency-conversion.md).

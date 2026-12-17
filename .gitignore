@@ -1,0 +1,37 @@
+# Local interpreters and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mplconfig/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Keep local experiments, reports and simulator projects out of the skill.
+*.osd
+*.osd.bak
+*.bin
+*.log
+*.csv
+!tests/trigger_cases.csv
+*.json
+*.zip
+*.npy
+*.npz
+*.mat
+*.xlsx
+*.h5
+*.pdf
+*.png
+!examples/01-imdd-link/preview.png
+*.svg
+.imdd-*/
+/imdd-*/
+/output/
+/results/
+/data/
+/trigger-eval/
+/dist/

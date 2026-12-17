@@ -1,0 +1,32 @@
+name: "Trial feedback or idea · 试用建议"
+description: "Share a result or request a workflow or example. 分享体验、研究需求或案例。"
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or 中文. Issues are public. Use synthetic or anonymized examples.
+        支持中英文。反馈公开可见，请使用合成或脱敏样例，隐去账号、密钥和未公开实验数据。
+  - type: textarea
+    id: experience
+    attributes:
+      label: "What did you try or want to do? / 试用了什么，或希望完成什么？"
+      description: "A short research question or one sentence of feedback is enough. 一句研究需求或试用感受即可。"
+      placeholder: "I want to compare RF gain and noise across fiber lengths. / 希望比较不同光纤长度下的增益和噪声。"
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: "What would make this useful? / 怎样改进更有用？"
+      description: "Mention a missing step, desired output or a way to check success. 可写缺少的步骤、目标输出或验收方法。"
+  - type: textarea
+    id: example
+    attributes:
+      label: "Optional example / 可选案例"
+      description: "A public paper, synthetic inputs or a suggested comparison would help. 可提供公开论文、合成输入或对照实验。"
+  - type: input
+    id: environment
+    attributes:
+      label: "Environment if relevant / 可选环境信息"
+      description: "Skill revision or ZIP date, model, client or simulator. 可填技能版本或压缩包日期、模型、客户端或仿真软件。"

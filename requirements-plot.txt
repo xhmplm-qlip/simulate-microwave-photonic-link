@@ -1,0 +1,2 @@
+# Optional. Install into the same Python environment used to run simulate.py.
+matplotlib>=3.6
